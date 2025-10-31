@@ -206,6 +206,7 @@ claude mcp add mcp_server_mysql \
   -e MYSQL_CACHE_TTL="60000" \
   -e MYSQL_RATE_LIMIT="100" \
   -e MYSQL_SSL="true" \
+  -e MYSQL_SSL_CA_CERT="/path/to/ca-certificate" \
   -e ALLOW_INSERT_OPERATION="false" \
   -e ALLOW_UPDATE_OPERATION="false" \
   -e ALLOW_DELETE_OPERATION="false" \
@@ -475,6 +476,7 @@ For more control over the MCP server's behavior, you can use these advanced conf
         "MYSQL_RATE_LIMIT": "100",
         "MYSQL_MAX_QUERY_COMPLEXITY": "1000",
         "MYSQL_SSL": "true",
+        "MYSQL_SSL_CA_CERT" : "/path/to/ca-certificate",
 
         // Monitoring settings
         "ENABLE_LOGGING": "true",
@@ -513,6 +515,7 @@ For more control over the MCP server's behavior, you can use these advanced conf
 - `MYSQL_RATE_LIMIT`: Maximum queries per minute (default: "100")
 - `MYSQL_MAX_QUERY_COMPLEXITY`: Maximum query complexity score (default: "1000")
 - `MYSQL_SSL`: Enable SSL/TLS encryption (default: "false")
+- `MYSQL_SSL_CA_CERT`: CA certificate path (absolute path)
 - `ALLOW_INSERT_OPERATION`: Enable INSERT operations (default: "false")
 - `ALLOW_UPDATE_OPERATION`: Enable UPDATE operations (default: "false")
 - `ALLOW_DELETE_OPERATION`: Enable DELETE operations (default: "false")
