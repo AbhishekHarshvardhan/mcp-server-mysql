@@ -1,6 +1,8 @@
 import * as dotenv from "dotenv";
 import { SchemaPermissions } from "../types/index.js";
 import { parseSchemaPermissions } from "../utils/index.js";
+import fs from 'fs'
+import path from 'path'
 
 export const MCP_VERSION = "2.0.2";
 
@@ -75,6 +77,7 @@ export const mcpConfig = {
           ssl: {
             rejectUnauthorized:
               process.env.MYSQL_SSL_REJECT_UNAUTHORIZED === "true",
+            ca: process.env.MYSQL_SSL_CA_CERT ? fs.readFileSync(path.join(process.env.MYSQL_SSL_CA_CERT || ""), 'utf8') : undefined,
           },
         }
       : {}),
